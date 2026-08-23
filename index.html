@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fio Fino Barbearia — Corte, barba e navalha desde 2011</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1916;
+    --ink-soft:#2c2822;
+    --bone:#efe7d6;
+    --bone-dim:#e3d6ba;
+    --paper:#f7f2e6;
+    --brass:#b08d57;
+    --brass-light:#d9bc8b;
+    --oxblood:#7a2323;
+    --oxblood-dark:#551616;
+    --teal:#25454d;
+    --line: rgba(239,231,214,0.14);
+    --line-dark: rgba(28,25,22,0.12);
+    --shadow: 0 18px 40px rgba(0,0,0,0.28);
+    --radius-sm: 3px;
+    --radius-md: 6px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit; cursor:pointer;}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:currentColor;
+    display:inline-block;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- barber-pole signature stripe ---------- */
+  .pole-stripe{
+    background-image: repeating-linear-gradient(
+      -38deg,
+      var(--oxblood) 0px, var(--oxblood) 26px,
+      var(--bone) 26px, var(--bone) 52px,
+      var(--brass) 52px, var(--brass) 78px
+    );
+    background-size: 220% 220%;
+    animation: pole-scroll 5.5s linear infinite;
+  }
+  @keyframes pole-scroll{
+    from{ background-position: 0 0; }
+    to{ background-position: 0 156px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pole-stripe{ animation:none; }
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(28,25,22,0.0);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  header.scrolled{
+    background:rgba(28,25,22,0.94);
+    box-shadow:0 6px 24px rgba(0,0,0,0.25);
+    backdrop-filter:blur(6px);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    max-width:1180px; margin:0 auto;
+    color:var(--bone);
+    transition:padding .35s ease;
+  }
+  header.scrolled nav{padding:14px 32px;}
+  .brand-mark{display:flex; align-items:center; gap:12px;}
+  .brand-mark .monogram{
+    width:40px; height:40px; border-radius:50%;
+    border:1.5px solid var(--brass-light);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-style:italic;
+    font-size:16px; color:var(--brass-light);
+    flex-shrink:0;
+  }
+  .brand-mark .name{
+    font-family:'Space Mono',monospace;
+    font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--bone);
+    line-height:1.3;
+  }
+  .brand-mark .name small{display:block; font-size:10px; color:var(--brass-light); letter-spacing:0.14em; margin-top:2px;}
+
+  .nav-links{display:flex; align-items:center; gap:34px;}
+  .nav-links a{
+    font-size:13.5px; letter-spacing:0.03em;
+    color:var(--bone-dim);
+    position:relative; padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{color:var(--bone);}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--brass-light);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'Space Mono',monospace;
+    font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:13px 24px;
+    border-radius:2px;
+    border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--oxblood);
+    color:var(--bone);
+    border-color:var(--oxblood);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 20px rgba(122,35,35,0.35); background:#8a2828; }
+  .btn-ghost{
+    background:transparent;
+    color:var(--bone);
+    border-color:rgba(239,231,214,0.35);
+  }
+  .btn-ghost:hover{ border-color:var(--brass-light); color:var(--brass-light); }
+  .btn-dark{
+    background:var(--ink);
+    color:var(--bone);
+    border-color:var(--ink);
+  }
+  .btn-dark:hover{ background:var(--ink-soft); transform:translateY(-2px); }
+
+  .menu-toggle{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;
+  }
+  .menu-toggle span{width:22px; height:1.5px; background:var(--bone); display:block; transition:.25s;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 78% 18%, rgba(122,35,35,0.28), transparent 55%),
+      linear-gradient(160deg, var(--ink) 0%, var(--ink-soft) 55%, var(--ink) 100%);
+    color:var(--bone);
+    display:flex; align-items:center;
+    padding-top:110px; padding-bottom:80px;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(239,231,214,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(239,231,214,0.045) 1px, transparent 1px);
+    background-size:64px 64px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse at 30% 30%, black, transparent 70%);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:center;
+    position:relative; z-index:2;
+  }
+  .hero-eyebrow{color:var(--brass-light); margin-bottom:26px;}
+  .hero h1{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:clamp(40px, 5.4vw, 68px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--brass-light);}
+  .hero p.lede{
+    margin-top:26px; max-width:460px;
+    font-size:17px; line-height:1.7;
+    color:rgba(239,231,214,0.72);
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .hero-status{
+    margin-top:44px; display:flex; align-items:center; gap:12px;
+    font-family:'Space Mono',monospace; font-size:12.5px; color:rgba(239,231,214,0.65);
+  }
+  .status-dot{width:8px; height:8px; border-radius:50%; background:#6b9b5a; flex-shrink:0;}
+  .status-dot.closed{background:#a35555;}
+
+  .hero-visual{
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    height:520px;
+  }
+  .pole-housing{
+    width:120px; height:420px;
+    border-radius:60px;
+    border:2px solid var(--brass);
+    overflow:hidden;
+    box-shadow:var(--shadow), inset 0 0 0 6px rgba(28,25,22,0.55);
+    position:relative;
+  }
+  .pole-cap{
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:96px; height:34px; border-radius:14px;
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    z-index:3; box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  }
+  .pole-cap.top{top:-16px;}
+  .pole-cap.bottom{bottom:-16px;}
+  .hero-card{
+    position:absolute; bottom:-6px; left:-30px;
+    background:var(--paper);
+    color:var(--ink);
+    padding:18px 22px;
+    border-radius:6px;
+    box-shadow:var(--shadow);
+    width:230px;
+    border-left:3px solid var(--oxblood);
+  }
+  .hero-card .label{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--oxblood); margin-bottom:6px;}
+  .hero-card .val{font-family:'Fraunces',serif; font-size:20px; font-style:italic;}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:120px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head .eyebrow{color:var(--oxblood); margin-bottom:18px;}
+  .section-head h2{
+    font-family:'Fraunces',serif; font-weight:500; font-style:italic;
+    font-size:clamp(30px,3.6vw,44px); line-height:1.12;
+  }
+  .section-head p{margin-top:18px; color:var(--ink-soft); opacity:0.75; font-size:16px; max-width:520px;}
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- sobre ---------- */
+  .sobre{background:var(--bone);}
+  .sobre-grid{display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;}
+  .sobre-text p{margin-bottom:18px; font-size:16px; color:var(--ink-soft);}
+  .pull-quote{
+    margin-top:34px; padding-left:22px; border-left:2px solid var(--oxblood);
+    font-family:'Fraunces',serif; font-style:italic; font-size:21px; line-height:1.5;
+    color:var(--ink);
+  }
+  .pull-quote cite{
+    display:block; margin-top:12px; font-family:'Space Mono',monospace; font-style:normal;
+    font-size:12px; letter-spacing:0.05em; color:var(--ink-soft); opacity:0.7;
+  }
+  .ficha{
+    background:var(--paper); border:1px solid var(--line-dark); border-radius:8px; padding:36px;
+  }
+  .ficha-title{font-family:'Space Mono',monospace; font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--oxblood); margin-bottom:22px;}
+  .ficha-row{
+    display:flex; align-items:baseline; gap:8px;
+    padding:13px 0; border-bottom:1px dotted rgba(28,25,22,0.25);
+  }
+  .ficha-row:last-child{border-bottom:none;}
+  .ficha-row .k{font-size:14.5px; color:var(--ink-soft);}
+  .ficha-row .fill{flex:1; border-bottom:1px dotted rgba(28,25,22,0.22); position:relative; top:-4px;}
+  .ficha-row .v{font-family:'Space Mono',monospace; font-size:14px; font-weight:700; white-space:nowrap;}
+
+  /* ---------- serviços ---------- */
+  .servicos{background:var(--ink); color:var(--bone);}
+  .servicos .section-head .eyebrow{color:var(--brass-light);}
+  .servicos .section-head p{color:rgba(239,231,214,0.65);}
+  .tabs{display:flex; gap:10px; margin-bottom:36px; flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Space Mono',monospace; font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase;
+    padding:11px 20px; border-radius:30px; border:1px solid rgba(239,231,214,0.25);
+    background:transparent; color:rgba(239,231,214,0.6);
+    transition:.22s;
+  }
+  .tab-btn.active{background:var(--oxblood); border-color:var(--oxblood); color:var(--bone);}
+  .tab-btn:not(.active):hover{border-color:var(--brass-light); color:var(--bone);}
+
+  .service-panel{display:none;}
+  .service-panel.active{display:block; animation:fadeIn .4s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .service-row{
+    display:flex; align-items:baseline; gap:14px;
+    padding:20px 0; border-bottom:1px solid rgba(239,231,214,0.12);
+  }
+  .service-row .name{font-family:'Fraunces',serif; font-size:19px; font-weight:400;}
+  .service-row .desc{display:block; font-size:13px; color:rgba(239,231,214,0.5); margin-top:4px; font-family:'Inter',sans-serif;}
+  .service-row .leader{flex:1; border-bottom:1px dotted rgba(239,231,214,0.28); position:relative; top:-6px;}
+  .service-row .price{font-family:'Space Mono',monospace; font-size:16px; color:var(--brass-light); white-space:nowrap;}
+
+  /* ---------- equipe ---------- */
+  .equipe-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .barber-card{
+    background:var(--paper); border:1px solid var(--line-dark); border-radius:8px; padding:32px 28px;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .barber-card:hover{transform:translateY(-6px); box-shadow:var(--shadow);}
+  .barber-top{display:flex; align-items:center; gap:16px; margin-bottom:20px;}
+  .avatar{
+    width:58px; height:58px; border-radius:50%;
+    background:linear-gradient(150deg, var(--oxblood), var(--oxblood-dark));
+    color:var(--bone); font-family:'Fraunces',serif; font-style:italic; font-size:19px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .barber-top .info .chair{font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--oxblood); margin-bottom:3px;}
+  .barber-top .info .bname{font-family:'Fraunces',serif; font-size:19px;}
+  .barber-card .role{font-size:14px; color:var(--ink-soft); opacity:0.55; margin-bottom:12px;}
+  .barber-card p.bio{font-size:14.5px; color:var(--ink-soft); opacity:0.8;}
+
+  /* ---------- depoimentos ---------- */
+  .depoimentos{background:var(--bone);}
+  .dep-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .dep-card{
+    background:var(--paper); border-radius:6px; padding:30px 26px;
+    border-top:2px solid var(--brass);
+    position:relative;
+  }
+  .dep-mark{
+    font-family:'Fraunces',serif; font-size:52px; font-style:italic; color:var(--brass-light);
+    line-height:0.6; margin-bottom:14px; display:block;
+  }
+  .dep-card p{font-size:15.5px; color:var(--ink-soft); line-height:1.65;}
+  .dep-author{margin-top:20px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:0.03em; color:var(--oxblood);}
+
+  /* ---------- contato ---------- */
+  .contato{background:var(--ink); color:var(--bone);}
+  .contato .section-head .eyebrow{color:var(--brass-light);}
+  .contato .section-head p{color:rgba(239,231,214,0.65);}
+  .contato-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .hours-table{width:100%; border-collapse:collapse; margin-bottom:34px;}
+  .hours-table tr{border-bottom:1px solid rgba(239,231,214,0.12);}
+  .hours-table td{padding:13px 0; font-size:14.5px;}
+  .hours-table td:first-child{color:rgba(239,231,214,0.6);}
+  .hours-table td:last-child{text-align:right; font-family:'Space Mono',monospace; font-size:13.5px;}
+  .hours-table tr.today td{color:var(--brass-light); font-weight:600;}
+  .addr-block{display:flex; gap:14px; margin-bottom:18px;}
+  .addr-block .ico{flex-shrink:0; margin-top:3px;}
+  .addr-block .t{font-size:15px; color:rgba(239,231,214,0.82); line-height:1.55;}
+  .addr-block .t small{display:block; color:rgba(239,231,214,0.5); font-size:13px; margin-top:2px;}
+
+  .booking-card{
+    background:var(--paper); color:var(--ink); border-radius:8px; padding:36px; box-shadow:var(--shadow);
+  }
+  .booking-card h3{font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:23px; margin-bottom:6px;}
+  .booking-card > p{font-size:14px; color:var(--ink-soft); opacity:0.7; margin-bottom:26px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); opacity:0.7; margin-bottom:7px;}
+  .field input, .field select{
+    width:100%; padding:12px 14px; border:1px solid rgba(28,25,22,0.2); border-radius:4px;
+    background:#fff; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink);
+    transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--oxblood);}
+  .field-error{color:var(--oxblood); font-size:12.5px; margin-top:6px; display:none;}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .booking-submit{width:100%; justify-content:center; margin-top:6px;}
+  .booking-confirm{
+    display:none; text-align:center; padding:20px 10px;
+  }
+  .booking-confirm .stub{
+    display:inline-block; border:1px dashed var(--oxblood); border-radius:6px; padding:16px 22px; margin-bottom:14px;
+  }
+  .booking-confirm .stub .num{font-family:'Space Mono',monospace; font-size:20px; letter-spacing:0.06em; color:var(--oxblood);}
+  .booking-confirm p{font-size:14px; color:var(--ink-soft);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink-soft); color:rgba(239,231,214,0.55); padding:56px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px; padding-bottom:36px; border-bottom:1px solid rgba(239,231,214,0.1);}
+  .footer-links{display:flex; gap:44px; flex-wrap:wrap;}
+  .footer-links h4{font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass-light); margin-bottom:14px;}
+  .footer-links a{display:block; font-size:14px; padding:5px 0; color:rgba(239,231,214,0.6); transition:.2s;}
+  .footer-links a:hover{color:var(--bone);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:12.5px; flex-wrap:wrap; gap:12px;}
+  .pole-strip{height:5px; width:100%;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:280px; margin-top:20px;}
+    .pole-housing{width:80px; height:260px;}
+    .sobre-grid, .contato-grid{grid-template-columns:1fr; gap:40px;}
+    .equipe-grid, .dep-grid{grid-template-columns:1fr; gap:20px;}
+    .nav-links{
+      position:fixed; top:0; right:0; height:100vh; width:70%; max-width:300px;
+      background:var(--ink); flex-direction:column; align-items:flex-start;
+      padding:100px 30px; gap:22px;
+      transform:translateX(100%); transition:transform .3s ease;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .menu-toggle{display:flex;}
+    section{padding:80px 0;}
+    .field-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="brand-mark">
+      <div class="monogram">FF</div>
+      <div class="name">Fio Fino<small>Barbearia · desde 2011</small></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre">A casa</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#equipe">Equipe</a></li>
+      <li><a href="#depoimentos">Clientes</a></li>
+      <li><a href="#contato">Endereço</a></li>
+      <li><a href="#contato" class="btn btn-primary">Marcar horário</a></li>
+    </ul>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <p class="eyebrow hero-eyebrow">Rua Voluntários da Pátria, 812 — Centro</p>
+      <h1>Corte, barba e acabamento<br>na <em>navalha</em>, desde 2011.</h1>
+      <p class="lede">Atendemos de terça a sábado, com três barbeiros na casa. Corte, barba, sobrancelha e combos com preço fechado — a tabela completa está logo abaixo. Atende com e sem horário marcado.</p>
+      <div class="hero-ctas">
+        <a href="#contato" class="btn btn-primary">Marcar horário</a>
+        <a href="#servicos" class="btn btn-ghost">Ver serviços e preços</a>
+      </div>
+      <div class="hero-status" id="heroStatus">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Vendo se tá aberto agora…</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pole-housing pole-stripe"></div>
+      <div class="pole-cap top"></div>
+      <div class="pole-cap bottom"></div>
+      <div class="hero-card">
+        <div class="label">Whatsapp</div>
+        <div class="val">(19) 99876-2201</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="sobre-grid">
+      <div class="reveal">
+        <p class="eyebrow">A casa</p>
+        <h2 style="font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:clamp(28px,3.2vw,38px); margin-top:16px; margin-bottom:26px;">Nossa história</h2>
+        <div class="sobre-text">
+          <p>A Fio Fino foi aberta em 2011 pelo Zeca Ferreira, que começou atendendo sozinho dentro de um salão de bairro, ao lado da manicure e do caixa da padaria. Em 2016 a barbearia passou a ocupar o espaço atual, na esquina da Rua Voluntários da Pátria, e ganhou mais dois barbeiros na equipe.</p>
+          <p>Hoje funciona de terça a sábado, com atendimento por hora marcada ou por ordem de chegada. Todo corte inclui toalha quente e finalização na navalha. O nome vem de uma expressão antiga da família: fio fino de navalha, fio fino de conversa.</p>
+        </div>
+        <div class="pull-quote">
+          "A ideia sempre foi simples: o cliente senta, explica uma vez o que quer, e nas próximas vezes a gente já sabe."
+          <cite>— Zeca Ferreira, fundador</cite>
+        </div>
+      </div>
+      <div class="reveal ficha">
+        <div class="ficha-title">Resumo da casa</div>
+        <div class="ficha-row"><span class="k">Desde</span><span class="fill"></span><span class="v">2011</span></div>
+        <div class="ficha-row"><span class="k">Cadeiras</span><span class="fill"></span><span class="v">03</span></div>
+        <div class="ficha-row"><span class="k">Barbeiros</span><span class="fill"></span><span class="v">03</span></div>
+        <div class="ficha-row"><span class="k">Bairro</span><span class="fill"></span><span class="v">Centro</span></div>
+        <div class="ficha-row"><span class="k">Navalha</span><span class="fill"></span><span class="v">sueca, sempre afiada</span></div>
+        <div class="ficha-row"><span class="k">Toalha quente</span><span class="fill"></span><span class="v">todo corte</span></div>
+        <div class="ficha-row"><span class="k">Reserva</span><span class="fill"></span><span class="v">zap</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="servicos" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Tabela de preços</p>
+      <h2>Serviços e valores</h2>
+      <p>Preço combinado antes de sentar na cadeira, sem cobrança extra por tempo de atendimento.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="cortes">Cortes</button>
+      <button class="tab-btn" data-tab="barba">Barba</button>
+      <button class="tab-btn" data-tab="combos">Combos</button>
+    </div>
+
+    <div class="service-panel active reveal in" data-panel="cortes">
+      <div class="service-row"><span class="name">Corte social<span class="desc">Tesoura e máquina, do jeito de sempre</span></span><span class="leader"></span><span class="price">R$ 45</span></div>
+      <div class="service-row"><span class="name">Degradê<span class="desc">Navalhado nas laterais, com risco se quiser</span></span><span class="leader"></span><span class="price">R$ 55</span></div>
+      <div class="service-row"><span class="name">Corte + acabamento na navalha<span class="desc">Contorno todo feito a seco, capricho extra</span></span><span class="leader"></span><span class="price">R$ 60</span></div>
+      <div class="service-row"><span class="name">Corte infantil<span class="desc">Até 10 anos — ganha bala no final</span></span><span class="leader"></span><span class="price">R$ 35</span></div>
+    </div>
+
+    <div class="service-panel" data-panel="barba">
+      <div class="service-row"><span class="name">Barba desenhada<span class="desc">Toalha quente, óleo e navalha na régua</span></span><span class="leader"></span><span class="price">R$ 40</span></div>
+      <div class="service-row"><span class="name">Barboterapia completa<span class="desc">O pacote inteiro, pra sair renovado</span></span><span class="leader"></span><span class="price">R$ 65</span></div>
+      <div class="service-row"><span class="name">Acabamento de barba<span class="desc">Só ajeitar o contorno, sem mexer no resto</span></span><span class="leader"></span><span class="price">R$ 25</span></div>
+      <div class="service-row"><span class="name">Sobrancelha na navalha<span class="desc">Cinco minutos, sem cera e sem dor</span></span><span class="leader"></span><span class="price">R$ 20</span></div>
+    </div>
+
+    <div class="service-panel" data-panel="combos">
+      <div class="service-row"><span class="name">Corte + barba<span class="desc">O de sempre, o de todo sábado</span></span><span class="leader"></span><span class="price">R$ 85</span></div>
+      <div class="service-row"><span class="name">Corte + barba + sobrancelha<span class="desc">Sai daqui outra pessoa</span></span><span class="leader"></span><span class="price">R$ 100</span></div>
+      <div class="service-row"><span class="name">Pacote noivo<span class="desc">Corte, barba, hidratação e um café enquanto isso</span></span><span class="leader"></span><span class="price">R$ 150</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="equipe" id="equipe">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Quem atende</p>
+      <h2>Nossa equipe</h2>
+      <p>Três barbeiros na casa, cada um com uma especialidade. Você pode escolher com quem prefere ser atendido na hora de marcar.</p>
+    </div>
+    <div class="equipe-grid">
+      <div class="barber-card reveal">
+        <div class="barber-top">
+          <div class="avatar">ZF</div>
+          <div class="info"><div class="chair">Desde 2011</div><div class="bname">Zeca Ferreira</div></div>
+        </div>
+        <div class="role">Dono da casa · 22 anos no ofício</div>
+        <p class="bio">Fundador da barbearia. Atende principalmente corte social e finalização na navalha. Costuma ser a primeira opção para quem está vindo pela primeira vez.</p>
+      </div>
+      <div class="barber-card reveal">
+        <div class="barber-top">
+          <div class="avatar">BA</div>
+          <div class="info"><div class="chair">Desde 2016</div><div class="bname">Bruno Aguiar</div></div>
+        </div>
+        <div class="role">Especialista em barba</div>
+        <p class="bio">Responsável pela barboterapia completa e pelos serviços de barba desenhada. Atende bastante aos sábados de manhã.</p>
+      </div>
+      <div class="barber-card reveal">
+        <div class="barber-top">
+          <div class="avatar">RL</div>
+          <div class="info"><div class="chair">Desde 2016</div><div class="bname">Rafa Lima</div></div>
+        </div>
+        <div class="role">Degradê e cortes mais atuais</div>
+        <p class="bio">O mais novo da equipe, focado em degradê fechado, riscos e cortes com referência mais moderna.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Avaliações</p>
+      <h2>O que os clientes dizem</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card reveal">
+        <span class="dep-mark">"</span>
+        <p>Sou cliente do Zeca desde que a barbearia abriu, em 2011. Até hoje não preciso explicar nada, ele já sabe.</p>
+        <div class="dep-author">Marcelo T. — cliente há 12 anos</div>
+      </div>
+      <div class="dep-card reveal">
+        <span class="dep-mark">"</span>
+        <p>Levei meu filho pro primeiro corte de verdade dele lá. Trataram o pequeno igual cliente de verdade, ele saiu andando todo orgulhoso.</p>
+        <div class="dep-author">Fernanda O. — mãe de cliente</div>
+      </div>
+      <div class="dep-card reveal">
+        <span class="dep-mark">"</span>
+        <p>Virou meu ritual de sábado. Chego estressado da semana, saio parecendo outra pessoa. Vale cada centavo.</p>
+        <div class="dep-author">Diego S. — cliente há 3 anos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Contato</p>
+      <h2>Endereço e horário de funcionamento</h2>
+      <p>Atendimento por hora marcada pelo Whatsapp ou por ordem de chegada, conforme disponibilidade.</p>
+    </div>
+    <div class="contato-grid">
+      <div class="reveal">
+        <table class="hours-table" id="hoursTable">
+          <tr data-day="2"><td>Terça</td><td>9h – 20h</td></tr>
+          <tr data-day="3"><td>Quarta</td><td>9h – 20h</td></tr>
+          <tr data-day="4"><td>Quinta</td><td>9h – 20h</td></tr>
+          <tr data-day="5"><td>Sexta</td><td>9h – 20h</td></tr>
+          <tr data-day="6"><td>Sábado</td><td>8h – 18h</td></tr>
+          <tr data-day="0"><td>Domingo</td><td>Fechado</td></tr>
+          <tr data-day="1"><td>Segunda</td><td>Fechado</td></tr>
+        </table>
+        <div class="addr-block">
+          <span class="ico">📍</span>
+          <span class="t">Rua Voluntários da Pátria, 812 — Centro<small>De frente pra praça, do lado da padaria São José</small></span>
+        </div>
+        <div class="addr-block">
+          <span class="ico">☎</span>
+          <span class="t">(19) 99876-2201<small>Whatsapp e ligação</small></span>
+        </div>
+      </div>
+
+      <div class="booking-card reveal">
+        <div id="bookingForm">
+          <h3>Reservar horário</h3>
+          <p>Preenche aí que a gente te chama no zap pra confirmar.</p>
+          <form id="bkForm" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="bkNome">Nome</label>
+                <input type="text" id="bkNome" placeholder="Seu nome">
+                <div class="field-error" id="err-bkNome">Preencha seu nome.</div>
+              </div>
+              <div class="field">
+                <label for="bkFone">Whatsapp</label>
+                <input type="text" id="bkFone" placeholder="(19) 90000-0000">
+                <div class="field-error" id="err-bkFone">Informe um número válido.</div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bkServico">Serviço</label>
+              <select id="bkServico">
+                <option>Corte social</option>
+                <option>Corte degradê</option>
+                <option>Barba desenhada</option>
+                <option>Corte + barba</option>
+                <option>Barboterapia completa</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="bkData">Data</label>
+                <input type="date" id="bkData">
+                <div class="field-error" id="err-bkData">Escolha uma data.</div>
+              </div>
+              <div class="field">
+                <label for="bkBarbeiro">Barbeiro</label>
+                <select id="bkBarbeiro">
+                  <option>Sem preferência</option>
+                  <option>Zeca Ferreira</option>
+                  <option>Bruno Aguiar</option>
+                  <option>Rafa Lima</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark booking-submit">Confirmar reserva</button>
+          </form>
+        </div>
+        <div class="booking-confirm" id="bookingConfirm">
+          <div class="stub"><div class="num" id="bkTicket">#000</div></div>
+          <p id="bkMsg">Reserva anotada. Te esperamos por aqui.</p>
+          <button class="btn btn-ghost" style="color:var(--ink); border-color:rgba(28,25,22,0.25); margin-top:16px;" id="bkAnother">Fazer outra reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pole-strip pole-stripe"></div>
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="brand-mark">
+        <div class="monogram" style="border-color:var(--brass);">FF</div>
+        <div class="name">Fio Fino<small>Barbearia · desde 2011</small></div>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Navegar</h4>
+          <a href="#sobre">A casa</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <a href="#contato">(19) 99876-2201</a>
+          <a href="#contato">Rua Voluntários da Pátria, 812</a>
+        </div>
+        <div>
+          <h4>Redes</h4>
+          <a href="#">Instagram</a>
+          <a href="#">Whatsapp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fio Fino Barbearia. Aqui todo corte tem uma história atrás.</span>
+      <span>Café coado, sem essa de cápsula.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // active link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navA = document.querySelectorAll('.nav-links a[href^="#"]');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navObserver.observe(s));
+
+  // reveal on scroll
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // service tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.service-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector('.service-panel[data-panel="' + btn.dataset.tab + '"]').classList.add('active');
+    });
+  });
+
+  // open/closed status + hours highlight (local time based)
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay();
+    const hour = now.getHours() + now.getMinutes()/60;
+    let open = false;
+    if (day >= 2 && day <= 5) open = hour >= 9 && hour < 20;
+    else if (day === 6) open = hour >= 8 && hour < 18;
+    const dot = document.getElementById('statusDot');
+    const text = document.getElementById('statusText');
+    dot.classList.toggle('closed', !open);
+    if (open) {
+      text.textContent = 'Tá aberto agora · fecha às ' + (day === 6 ? '18h' : '20h');
+    } else {
+      text.textContent = 'Fechado agora, mas dá uma olhada nos horários aí embaixo';
+    }
+    document.querySelectorAll('#hoursTable tr').forEach(tr => {
+      tr.classList.toggle('today', parseInt(tr.dataset.day) === day);
+    });
+  }
+  updateStatus();
+
+  // booking form
+  const bkForm = document.getElementById('bkForm');
+  bkForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const nome = document.getElementById('bkNome');
+    const fone = document.getElementById('bkFone');
+    const data = document.getElementById('bkData');
+
+    document.getElementById('err-bkNome').style.display = 'none';
+    document.getElementById('err-bkFone').style.display = 'none';
+    document.getElementById('err-bkData').style.display = 'none';
+
+    if (!nome.value.trim()) { document.getElementById('err-bkNome').style.display = 'block'; valid = false; }
+    if (!fone.value.trim() || fone.value.replace(/\D/g,'').length < 10) { document.getElementById('err-bkFone').style.display = 'block'; valid = false; }
+    if (!data.value) { document.getElementById('err-bkData').style.display = 'block'; valid = false; }
+    if (!valid) return;
+
+    const ticket = '#' + String(Math.floor(100 + Math.random()*900));
+    document.getElementById('bkTicket').textContent = ticket;
+    document.getElementById('bkMsg').textContent = nome.value.trim() + ', anotado aqui: ' + document.getElementById('bkServico').value.toLowerCase() + '. Já te chamamos no zap pra fechar o horário.';
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('bookingConfirm').style.display = 'block';
+  });
+  document.getElementById('bkAnother').addEventListener('click', () => {
+    bkForm.reset();
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('bookingConfirm').style.display = 'none';
+  });
+</script>
+</body>
+</html>
